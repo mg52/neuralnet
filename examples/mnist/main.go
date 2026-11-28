@@ -111,6 +111,8 @@ func loadMNIST(filename string) ([][]float64, [][]float64, error) {
 		return nil, nil, err
 	}
 
+	records = records[1:] // Kaggle CSV starts with a header row
+
 	inputs := make([][]float64, len(records))
 	targets := make([][]float64, len(records))
 
